@@ -15,7 +15,9 @@ from core.database import (
 )
 from core.logging import CorrelationIdMiddleware, configure_logging, get_logger
 from core.metrics import MetricsMiddleware
+from routers.auth import router as auth_router
 from routers.health import router as health_router
+from routers.users import router as users_router
 
 
 @asynccontextmanager
@@ -56,6 +58,8 @@ def create_app(use_lifespan: bool = True) -> FastAPI:
     application.add_middleware(CorrelationIdMiddleware)
 
     application.include_router(health_router)
+    application.include_router(auth_router)
+    application.include_router(users_router)
 
     return application
 
