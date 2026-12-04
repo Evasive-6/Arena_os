@@ -14,6 +14,7 @@ from services.bracket import (
     generate_bracket,
     withdraw_team,
 )
+from services.ratings import EloUpdateResult, calculate_elo_update
 
 
 class AdvanceRequest(BaseModel):
@@ -32,6 +33,14 @@ class WithdrawRequest(BaseModel):
 class StandingsRequest(BaseModel):
     matches: list[BracketMatch]
     teams: list[SeededTeam]
+
+
+class EloRequest(BaseModel):
+    rating_a: int
+    rating_b: int
+    score_a: int
+    score_b: int
+    k_factor: int = 32
 
 
 app = FastAPI(title="ArenaOS Bracket & Rating Service", version="0.1.0")
@@ -72,3 +81,14 @@ async def withdraw_endpoint(payload: WithdrawRequest) -> list[BracketMatch]:
 @app.post("/brackets/standings", response_model=list[RoundRobinStanding])
 async def standings_endpoint(payload: StandingsRequest) -> list[RoundRobinStanding]:
     return compute_round_robin_standings(payload.matches, payload.teams)
+
+
+@app.post("/ratings/calculate", response_model=EloUpdateResult)
+async def calculate_elo_endpoint(payload: EloRequest) -> EloUpdateResult:
+    return calculate_elo_update(
+        payload.rating_a,
+        payload.rating_b,
+        payload.score_a,
+        payload.score_b,
+        payload.k_factor,
+    )

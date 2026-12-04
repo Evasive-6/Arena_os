@@ -17,6 +17,7 @@ from core.logging import CorrelationIdMiddleware, configure_logging, get_logger
 from core.metrics import MetricsMiddleware
 from routers.auth import router as auth_router
 from routers.health import router as health_router
+from routers.ratings import router as ratings_router
 from routers.teams import router as teams_router
 from routers.tournaments import router as tournaments_router
 from routers.users import router as users_router
@@ -64,6 +65,7 @@ def create_app(use_lifespan: bool = True) -> FastAPI:
     application.include_router(users_router)
     application.include_router(teams_router)
     application.include_router(tournaments_router)
+    application.include_router(ratings_router)
 
     return application
 
