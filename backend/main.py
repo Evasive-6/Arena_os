@@ -15,10 +15,12 @@ from core.database import (
 )
 from core.logging import CorrelationIdMiddleware, configure_logging, get_logger
 from core.metrics import MetricsMiddleware
+from routers.admin import router as admin_router
 from routers.auth import router as auth_router
 from routers.health import router as health_router
 from routers.matches import router as matches_router
 from routers.notifications import router as notifications_router
+from routers.payments import router as payments_router
 from routers.ratings import router as ratings_router
 from routers.teams import router as teams_router
 from routers.tournaments import router as tournaments_router
@@ -72,6 +74,8 @@ def create_app(use_lifespan: bool = True) -> FastAPI:
     application.include_router(matches_router)
     application.include_router(notifications_router)
     application.include_router(ws_router)
+    application.include_router(payments_router)
+    application.include_router(admin_router)
 
     return application
 
