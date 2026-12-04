@@ -15,6 +15,7 @@ from schemas.match import (
     MatchReportRequest,
     MatchResolveRequest,
 )
+from services.ai_service import generate_match_recap, generate_tournament_summary
 from services.match_service import (
     confirm_match_result,
     dispute_match_result,
@@ -83,3 +84,23 @@ async def resolve_match_endpoint(
         is_admin,
         payload,
     )
+
+
+@router.post("/{match_id}/recap")
+async def generate_recap_endpoint(
+    match_id: str,
+    _user: dict[str, Any] = Depends(get_current_user),  # noqa: B008
+    db: AsyncIOMotorDatabase = Depends(get_database),  # noqa: B008
+) -> dict[str, str | None]:
+    recap = await generate_match_recap(db, match_id)
+    return {"match_id": match_id, "recap": recap}
+
+
+@router.post("/tournaments/{tournament_id}/summary")
+async def generate_summary_endpoint(
+    tournament_id: str,
+    _user: dict[str, Any] = Depends(get_current_user),  # noqa: B008
+    db: AsyncIOMotorDatabase = Depends(get_database),  # noqa: B008
+) -> dict[str, str | None]:
+    summary = await generate_tournament_summary(db, tournament_id)
+    return {"tournament_id": tournament_id, "summary": summary}
