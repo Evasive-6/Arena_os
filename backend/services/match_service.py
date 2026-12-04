@@ -13,6 +13,8 @@ from schemas.match import (
     MatchReportRequest,
     MatchResolveRequest,
 )
+from services.ai_service import schedule_background_recap
+from services.anomaly_service import evaluate_match_anomaly
 from services.audit_service import record_audit_log
 from services.bracket import BracketMatch, advance_match_result
 from services.notification_service import create_notification
@@ -82,7 +84,9 @@ async def _finalize_and_advance(
 
     updated_match = await db.matches.find_one({"id": match_doc["id"]})
     if updated_match:
+        await evaluate_match_anomaly(db, redis, updated_match)
         await apply_match_elo_updates(db, redis, updated_match)
+        schedule_background_recap(db, match_doc["id"])
 
     if redis is not None:
         await redis.delete(f"cache:bracket:{tid}")
