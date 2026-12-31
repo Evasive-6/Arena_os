@@ -1,9 +1,16 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { AuthProvider } from "./context/AuthContext";
+import { AdminPage } from "./pages/AdminPage";
+import { DashboardPage } from "./pages/DashboardPage";
 import { LandingPage } from "./pages/LandingPage";
 import { LoginPage } from "./pages/LoginPage";
+import { MatchPage } from "./pages/MatchPage";
+import { OrganizerPage } from "./pages/OrganizerPage";
 import { RegisterPage } from "./pages/RegisterPage";
+import { TeamsPage } from "./pages/TeamsPage";
+import { TournamentDetailPage } from "./pages/TournamentDetailPage";
+import { TournamentsPage } from "./pages/TournamentsPage";
 
 export function App() {
   return (
@@ -14,14 +21,13 @@ export function App() {
             <Route path="/" element={<LandingPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
-            <Route
-              path="*"
-              element={
-                <div className="rounded-xl border border-slate-800 bg-slate-900 p-8 text-center text-slate-300">
-                  ArenaOS module loading in next PR.
-                </div>
-              }
-            />
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/teams" element={<TeamsPage />} />
+            <Route path="/tournaments" element={<TournamentsPage />} />
+            <Route path="/tournaments/:id" element={<TournamentDetailPage />} />
+            <Route path="/matches/:id" element={<MatchPage />} />
+            <Route path="/organizer" element={<OrganizerPage />} />
+            <Route path="/admin" element={<AdminPage />} />
           </Routes>
         </Layout>
       </AuthProvider>
